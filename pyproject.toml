@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mnist-gan-embedding"
+version = "0.1.0"
+description = "Conditional GAN and Embedding training for MNIST"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.0.0,<=2.7.1",
+    "torchvision>=0.15.0,<=0.22.1",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    "scikit-learn>=1.3.0",
+    "tensorboard>=2.13.0",
+    "clearml>=2.0.0",
+    "Pillow>=9.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mnist_gan_embedding*"]
+
+[project.scripts]
+train-gan = "mnist_gan_embedding.train_gan:main"
+train-embedding = "mnist_gan_embedding.train_embedding:main"
+train-gan-stage2 = "mnist_gan_embedding.train_gan_stage2:main"
+visualize-embeddings = "mnist_gan_embedding.visualize:main"
+visualize-gen-embeddings = "mnist_gan_embedding.visualize_gen:main"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+exclude = '''
+/(
+    \.venv
+  | __pycache__
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip = [".venv", "__pycache__"]
+
+[tool.flake8]
+max-line-length = 100
+exclude = [".venv", "__pycache__"]
+ignore = ["E501", "W503"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = false
+warn_unused_configs = false
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = false
+disallow_untyped_decorators = false
+no_implicit_optional = false
+warn_redundant_casts = false
+warn_unused_ignores = false
+warn_no_return = false
+follow_imports = "silent"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "torch.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "torchvision.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "sklearn.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "matplotlib.*"
+ignore_missing_imports = true

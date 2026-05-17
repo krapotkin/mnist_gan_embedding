@@ -1,0 +1,91 @@
+{
+    // Используйте IntelliSense, чтобы узнать о возможных атрибутах.
+    // Наведите указатель мыши, чтобы просмотреть описания существующих атрибутов.
+    // Для получения дополнительной информации посетите: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: stage 01 mnist_gan_embedding.train_gan",
+            "type": "debugpy",
+            "request": "launch",
+            "python": ".venv/bin/python3",
+            "envFile": "${workspaceFolder}/.vscode/dev.env",
+            "cwd": "${workspaceFolder}",
+            "module": "mnist_gan_embedding.train_gan",
+            "args": "--output-dir /home/nanobot/.nanobot/workspace/tmp/mnist_gan_embedding --data-dir /home/nanobot/.nanobot/workspace/datasets --epochs 30",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: stage 02 mnist_gan_embedding.train_embedding",
+            "type": "debugpy",
+            "request": "launch",
+            "python": ".venv/bin/python3",
+            "envFile": "${workspaceFolder}/.vscode/dev.env",
+            "cwd": "${workspaceFolder}",
+            "module": "mnist_gan_embedding.train_embedding",
+            "args": "--output-dir /home/nanobot/.nanobot/workspace/tmp/mnist_gan_embedding --data-dir /home/nanobot/.nanobot/workspace/datasets --epochs 20",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: stage 03 validate_gan",
+            "type": "debugpy",
+            "request": "launch",
+            "python": ".venv/bin/python3",
+            "envFile": "${workspaceFolder}/.vscode/dev.env",
+            "cwd": "${workspaceFolder}",
+            "module": "mnist_gan_embedding.validate_gan",
+            "args": "--gan-checkpoint /home/nanobot/.nanobot/workspace/tmp/mnist_gan_embedding/logs/gan_cgan/generator_epoch_030.pth --embedding-checkpoint /home/nanobot/.nanobot/workspace/tmp/mnist_gan_embedding/logs/embedding/embedding_net_epoch_020.pth --data-dir /home/nanobot/.nanobot/workspace/datasets",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: stage 04 mnist_gan_embedding.train_gan_stage2",
+            "type": "debugpy",
+            "request": "launch",
+            "python": ".venv/bin/python3",
+            "envFile": "${workspaceFolder}/.vscode/dev.env",
+            "cwd": "${workspaceFolder}",
+            "module": "mnist_gan_embedding.train_gan_stage2",
+            "args": "--output-dir /home/nanobot/.nanobot/workspace/tmp/mnist_gan_embedding --data-dir /home/nanobot/.nanobot/workspace/datasets --epochs 20",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: del",
+            "type": "debugpy",
+            "python": ".venv/bin/python3",
+            "request": "launch",
+            "envFile": "${workspaceFolder}/.vscode/dev.env",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/mnist_gan_embedding/train_gan.py",
+            "args": "",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Python: run_indexing_tests.py",
+            "type": "debugpy",
+            "python": ".venv/bin/python3",
+            "request": "launch",
+            "envFile": "${workspaceFolder}/.vscode/dev.env",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/tests/run_indexing_tests.py",
+            "args": "",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },        {
+            "name": "Python: run_querying_tests.py",
+            "type": "debugpy",
+            "python": ".venv/bin/python3",
+            "request": "launch",
+            "envFile": "${workspaceFolder}/.vscode/dev.env",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/tests/run_querying_tests.py",
+            "args": "",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+    ]
+}

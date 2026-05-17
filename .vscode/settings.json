@@ -1,0 +1,12 @@
+{
+    "python.defaultInterpreterPath": ".venv/bin/python",
+    "python.envFile": "${workspaceFolder}/.vscode/dev.env",   
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "python.analysis.inlayHints.functionReturnTypes": true,
+    "python.linting.enabled": true,
+    "python.linting.flake8Enabled": true,    
+}

@@ -1,0 +1,8 @@
+[MAIN]
+load-plugins = pylint.extensions.typing
+
+[MESSAGES CONTROL]
+disable = C0114,C0115,C0116,R0902,R0903,R0913,R0914,R0915,W0223,W0246
+
+[TYPECHECK]
+generated-members = torch.*,nn.*,optim.*,datasets.*,transforms.*
